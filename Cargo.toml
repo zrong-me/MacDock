@@ -1,6 +1,6 @@
 [package]
 name = "macdock"
-version = "0.8.5"
+version = "0.8.6"
 edition = "2021"
 description = "A macOS-style dock and menu bar for Windows 11"
 license = "MIT"
@@ -94,3 +94,4 @@ strip = true
 
 [build-dependencies]
 embed-manifest = "1.4"
+
