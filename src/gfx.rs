@@ -437,7 +437,7 @@ pub fn ui_face() -> &'static str {
         i => &interface_fonts()[i],
     }
 }
-pub const ICONS: &str = "Segoe Fluent Icons";
+pub const ICONS: &str = "Segoe MDL2 Assets";
 
 /// Measure text in pixels without rasterizing it.
 /// Text is drawn and measured over and over with the same strings (every frame of an animation, every

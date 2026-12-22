@@ -1,4 +1,4 @@
-//! macOS-style menu bar (port of MenuBarWindow.cs): Windows logo menu, the active app's name, generic app
+﻿//! macOS-style menu bar (port of MenuBarWindow.cs): Windows logo menu, the active app's name, generic app
 //! menus that send real shortcuts to it, then status items (tray chevron, battery, network, search, Control
 //! Center) and the clock. One layered window across the top of the primary screen with an acrylic accent
 //! behind it, reserved as an AppBar so maximized windows stop under it. Drawn only when something changes.
@@ -24,12 +24,12 @@ use crate::menu::{self, Entry};
 use crate::shell::{self, Shell};
 use crate::{push, Ev};
 
-const H: f64 = 30.0;
-const FONT_PX: f64 = 14.0;
-const GLYPH_PX: f64 = 15.0;
-const PAD_X: f64 = 9.0; // inside each button
+const H: f64 = 22.0;
+const FONT_PX: f64 = 11.0;
+const GLYPH_PX: f64 = 12.0;
+const PAD_X: f64 = 6.0; // inside each button
 const GAP: f64 = 1.0; // between buttons
-const SIDE: f64 = 10.0; // from the screen edges
+const SIDE: f64 = 7.0; // from the screen edges
 const CB_APPBAR: u32 = WM_APP + 21;
 /// an update worker finished (update::take_install has its result)
 const WM_UPDATE_DONE: u32 = WM_APP + 22;
@@ -258,8 +258,8 @@ fn clock_text() -> String {
     const MONTHS: [&str; 12] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     let t = unsafe { GetLocalTime() };
     if crate::i18n::lang() == crate::i18n::Lang::ZhCn {
-        let day = ["日", "一", "二", "三", "四", "五", "六"][t.wDayOfWeek as usize % 7];
-        return format!("{}月{}日 周{day}   {}", t.wMonth, t.wDay, crate::i18n::hm(t.wHour, t.wMinute));
+        let day = ["æ—¥", "ä¸€", "äºŒ", "ä¸‰", "å››", "äº”", "å…­"][t.wDayOfWeek as usize % 7];
+        return format!("{}æœˆ{}æ—¥ å‘¨{day}   {}", t.wMonth, t.wDay, crate::i18n::hm(t.wHour, t.wMinute));
     }
     format!(
         "{} {} {}   {}",
@@ -675,7 +675,7 @@ impl MenuBar {
         let rate = s.active_rate();
         let pct = s.worst_pct();
         let label = if let Some(r) = rate {
-            crate::i18n::fmt!("{}/s", "{}/秒", crate::ai_usage::compact(r))
+            crate::i18n::fmt!("{}/s", "{}/ç§’", crate::ai_usage::compact(r))
         } else {
             pct.map(|p| format!("{p:.0}%")).unwrap_or_default()
         };
@@ -943,11 +943,11 @@ impl MenuBar {
             Item::Menu("File") => split(vec![
                 (Entry::item("New Window").gesture("Ctrl+N"), Do::Keys(&[VK_CONTROL, b'N'])),
                 (Entry::item("New Tab").gesture("Ctrl+T"), Do::Keys(&[VK_CONTROL, b'T'])),
-                (Entry::item("Open…").gesture("Ctrl+O"), Do::Keys(&[VK_CONTROL, b'O'])),
+                (Entry::item("Openâ€¦").gesture("Ctrl+O"), Do::Keys(&[VK_CONTROL, b'O'])),
                 (Entry::Sep, Do::None),
                 (Entry::item("Save").gesture("Ctrl+S"), Do::Keys(&[VK_CONTROL, b'S'])),
-                (Entry::item("Save As…").gesture("Ctrl+Shift+S"), Do::Keys(&[VK_CONTROL, VK_SHIFT, b'S'])),
-                (Entry::item("Print…").gesture("Ctrl+P"), Do::Keys(&[VK_CONTROL, b'P'])),
+                (Entry::item("Save Asâ€¦").gesture("Ctrl+Shift+S"), Do::Keys(&[VK_CONTROL, VK_SHIFT, b'S'])),
+                (Entry::item("Printâ€¦").gesture("Ctrl+P"), Do::Keys(&[VK_CONTROL, b'P'])),
                 (Entry::Sep, Do::None),
                 (Entry::item("Close Window").gesture("Alt+F4"), Do::CloseWindow),
             ]),
@@ -960,7 +960,7 @@ impl MenuBar {
                 (Entry::item("Paste").gesture("Ctrl+V"), Do::Keys(&[VK_CONTROL, b'V'])),
                 (Entry::item("Select All").gesture("Ctrl+A"), Do::Keys(&[VK_CONTROL, b'A'])),
                 (Entry::Sep, Do::None),
-                (Entry::item("Find…").gesture("Ctrl+F"), Do::Keys(&[VK_CONTROL, b'F'])),
+                (Entry::item("Findâ€¦").gesture("Ctrl+F"), Do::Keys(&[VK_CONTROL, b'F'])),
                 (Entry::Sep, Do::None),
                 (Entry::item("Emoji & Symbols").gesture("Win+."), Do::Keys(&[VK_LWIN, 0xBE])),
             ]),
@@ -972,11 +972,11 @@ impl MenuBar {
                 (Entry::item("Actual Size").gesture("Ctrl+0"), Do::Keys(&[VK_CONTROL, b'0'])),
             ]),
             Item::Menu("Window") => split(vec![
-                (Entry::item("Minimize").gesture("Win+↓"), Do::Minimize),
+                (Entry::item("Minimize").gesture("Win+â†“"), Do::Minimize),
                 (Entry::item("Zoom"), Do::Zoom),
                 (Entry::Sep, Do::None),
-                (Entry::item("Move to Left Half").gesture("Win+←"), Do::Keys(&[VK_LWIN, 0x25])),
-                (Entry::item("Move to Right Half").gesture("Win+→"), Do::Keys(&[VK_LWIN, 0x27])),
+                (Entry::item("Move to Left Half").gesture("Win+â†"), Do::Keys(&[VK_LWIN, 0x25])),
+                (Entry::item("Move to Right Half").gesture("Win+â†’"), Do::Keys(&[VK_LWIN, 0x27])),
                 (Entry::Sep, Do::None),
                 (Entry::item("Mission Control").gesture("Win+Tab"), Do::KeysNow(&[VK_LWIN, 0x09])),
             ]),
@@ -992,18 +992,18 @@ impl MenuBar {
         split(vec![
             (Entry::item("About This PC"), Do::Launch("ms-settings:about")),
             match crate::update::available() {
-                Some((v, _)) => (Entry::item(crate::i18n::fill("Update Available: MacDock {}…", &v.to_string())), Do::OpenUpdate),
-                None => (Entry::item("Check for MacDock Updates…"), Do::CheckUpdate),
+                Some((v, _)) => (Entry::item(crate::i18n::fill("Update Available: MacDock {}â€¦", &v.to_string())), Do::OpenUpdate),
+                None => (Entry::item("Check for MacDock Updatesâ€¦"), Do::CheckUpdate),
             },
             (Entry::Sep, Do::None),
-            (Entry::item("System Settings…"), Do::Launch("ms-settings:")),
-            (Entry::item("Microsoft Store…"), Do::Launch("ms-windows-store:")),
+            (Entry::item("System Settingsâ€¦"), Do::Launch("ms-settings:")),
+            (Entry::item("Microsoft Storeâ€¦"), Do::Launch("ms-windows-store:")),
             (Entry::Sep, Do::None),
-            (Entry::item("Force Quit…").gesture("Ctrl+Shift+Esc"), Do::Launch("taskmgr.exe")),
+            (Entry::item("Force Quitâ€¦").gesture("Ctrl+Shift+Esc"), Do::Launch("taskmgr.exe")),
             (Entry::Sep, Do::None),
             (Entry::item("Sleep"), Do::Sleep),
-            (Entry::item("Restart…"), Do::Restart),
-            (Entry::item("Shut Down…"), Do::ShutDown),
+            (Entry::item("Restartâ€¦"), Do::Restart),
+            (Entry::item("Shut Downâ€¦"), Do::ShutDown),
             (Entry::Sep, Do::None),
             (Entry::item("Lock Screen").gesture("Win+L"), Do::Lock),
             (Entry::Sep, Do::None),
@@ -1013,7 +1013,7 @@ impl MenuBar {
             (Entry::Sep, Do::None),
             (Entry::item("Automatically Hide Dock").checked(self.auto_hide_dock), Do::AutoHide),
             (Entry::item("Open MacDock at Login").checked(at_login()), Do::Login),
-            (Entry::item("MacDock Settings…"), Do::Settings),
+            (Entry::item("MacDock Settingsâ€¦"), Do::Settings),
             (Entry::item("Quit MacDock"), Do::Quit),
         ])
     }
@@ -1112,8 +1112,8 @@ impl MenuBar {
                         self.update = true;
                         return self.offer_update(&v, &url);
                     }
-                    Ok(None) => inform(self.hwnd, &crate::i18n::fmt!("MacDock {cur} is the latest version.", "MacDock {cur} 已是最新版本。")),
-                    Err(e) => inform(self.hwnd, &crate::i18n::fmt!("Could not check for updates: {e}.", "检查更新失败：{e}。")),
+                    Ok(None) => inform(self.hwnd, &crate::i18n::fmt!("MacDock {cur} is the latest version.", "MacDock {cur} å·²æ˜¯æœ€æ–°ç‰ˆæœ¬ã€‚")),
+                    Err(e) => inform(self.hwnd, &crate::i18n::fmt!("Could not check for updates: {e}.", "æ£€æŸ¥æ›´æ–°å¤±è´¥ï¼š{e}ã€‚")),
                 }
                 self.update = crate::update::available().is_some();
                 self.dirty = true;
@@ -1132,12 +1132,12 @@ impl MenuBar {
 Install it now? MacDock downloads it, checks it and restarts.
 
 Yes: install and restart
-No: open the release page", "发现新版本 MacDock {v}，当前版本为 {cur}。
+No: open the release page", "å‘çŽ°æ–°ç‰ˆæœ¬ MacDock {v}ï¼Œå½“å‰ç‰ˆæœ¬ä¸º {cur}ã€‚
 
-是否立即安装？MacDock 将下载并校验更新，然后重新启动。
+æ˜¯å¦ç«‹å³å®‰è£…ï¼ŸMacDock å°†ä¸‹è½½å¹¶æ ¡éªŒæ›´æ–°ï¼Œç„¶åŽé‡æ–°å¯åŠ¨ã€‚
 
-是：安装并重启
-否：打开发布页面");
+æ˜¯ï¼šå®‰è£…å¹¶é‡å¯
+å¦ï¼šæ‰“å¼€å‘å¸ƒé¡µé¢");
         let t = shell::wide(&q);
         let answer = unsafe { MessageBoxW(self.hwnd, windows::core::PCWSTR(t.as_ptr()), w!("MacDock"), MB_YESNOCANCEL | MB_ICONQUESTION | MB_TOPMOST) };
         if answer == IDNO {
@@ -1167,9 +1167,9 @@ No: open the release page", "发现新版本 MacDock {v}，当前版本为 {cur}
             Err((v, url, e)) => {
                 if confirm(self.hwnd, &crate::i18n::fmt!("Could not install MacDock {v}: {e}.
 
-Open the release page to update by hand?", "安装 MacDock {v} 失败：{e}。
+Open the release page to update by hand?", "å®‰è£… MacDock {v} å¤±è´¥ï¼š{e}ã€‚
 
-是否打开发布页面手动更新？")) {
+æ˜¯å¦æ‰“å¼€å‘å¸ƒé¡µé¢æ‰‹åŠ¨æ›´æ–°ï¼Ÿ")) {
                     shell::launch(&url);
                 }
                 None
@@ -1529,7 +1529,7 @@ pub fn draw_wifi(pm: &mut Pixmap, x: f32, y: f32, w: f32, h: f32, bars: u8, off:
     let s45 = std::f32::consts::FRAC_1_SQRT_2;
     for i in 1..=2u8 {
         let r = h * (0.08 + 0.40 * i as f32);
-        // a quarter circle from -45° to +45° around straight up, as one cubic
+        // a quarter circle from -45Â° to +45Â° around straight up, as one cubic
         let (x0, y0, x1) = (cx - r * s45, cy - r * s45, cx + r * s45);
         let k = 0.5523 * r;
         let mut pb = PathBuilder::new();
@@ -1694,3 +1694,4 @@ mod net_icon_tests {
         assert!(crate::gfx::save_png(&path, w, h, pm.data()));
     }
 }
+
