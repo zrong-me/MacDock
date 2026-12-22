@@ -111,6 +111,19 @@ The compiled application will be located at:
 target/release/macdock.exe
 ```
 
+## Windows security warning
+
+Windows Defender or SmartScreen can show a false-positive warning for an unsigned or newly released executable.
+Official tagged releases are built as signed binaries through SignPath and include a SHA-256 checksum in the
+GitHub release. Do not run a warning-producing copy when it cannot be verified; use the signed release or build
+it locally from this source.
+
+If a downloaded official release is still flagged, report it in Windows Security as a **false positive**:
+
+1. Open **Windows Security → Virus & threat protection → Protection history**.
+2. Select the MacDock detection and choose **Actions → Report a false positive**.
+3. Submit the SHA-256 hash and the signed executable through Microsoft's submission page.
+
 ---
 
 ## Credits
