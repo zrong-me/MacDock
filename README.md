@@ -10,7 +10,8 @@
 
 <p align="center">
   <a href="https://github.com/GodrezJr2/MacDock">Original Project</a> ·
-  <a href="https://github.com/zrong-me">My GitHub</a>
+  <a href="https://github.com/zrong-me">My GitHub</a> ·
+  <a href="https://chatgpt.com/">ChatGPT</a>
 </p>
 
 ---
@@ -18,18 +19,23 @@
 ## Preview
 
 ### Full Desktop
+
 ![MacDock Full Preview](docs/full.png)
 
 ### Dock — Liquid Glass
+
 ![Dock Glass](docs/dock-glass.jpg)
 
 ### Battery Widget
+
 ![Battery Widget](docs/battery.png)
 
 ### Genie Effect
+
 ![Genie Effect](docs/genie.png)
 
 ### Widgets
+
 ![Widgets](docs/widgets.jpg)
 
 ---
@@ -38,7 +44,7 @@
 
 This is my customized version of **MacDock**, originally created by [GodrezJr2](https://github.com/GodrezJr2).
 
-I customized the project and its appearance, with help from ChatGPT for development guidance, code changes, troubleshooting, and documentation.
+I customized the project, its appearance, and functionality with development assistance from ChatGPT.
 
 ## Features
 
@@ -105,13 +111,15 @@ The compiled application will be located at:
 target/release/macdock.exe
 ```
 
+---
+
 ## Credits
 
-| Contributor | Contribution |
-|---|---|
-| [GodrezJr2](https://github.com/GodrezJr2) | Original MacDock project and source code |
-| [ChatGPT](https://chatgpt.com/) | Development assistance, troubleshooting, and README help |
-| [Zrong](https://github.com/zrong-me) | Customization, testing, and project maintenance |
+| Contributor                               | Contribution                                                             |
+| ----------------------------------------- | ------------------------------------------------------------------------ |
+| [Zrong](https://github.com/zrong-me)      | Customization, development, testing, and project maintenance             |
+| [ChatGPT](https://chatgpt.com/)           | AI development assistance, coding guidance, debugging, and documentation |
+| [GodrezJr2](https://github.com/GodrezJr2) | Original MacDock project and source code                                 |
 
 ## Disclaimer
 
@@ -122,5 +130,5 @@ All original code and third-party assets remain subject to their respective lice
 ---
 
 <p align="center">
-  Made with ❤️ by <a href="https://github.com/zrong-me">Zrong</a>
+  Made with ❤️ by <a href="https://github.com/zrong-me">Zrong</a> and assisted by ChatGPT.
 </p>
