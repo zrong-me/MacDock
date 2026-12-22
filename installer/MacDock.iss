@@ -38,9 +38,8 @@ Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\MacDock"; Filename: "{app}\macdock.exe"; WorkingDir: "{app}"; IconFilename: "{app}\macdock.ico"
-Name: "{autoprograms}\MacDock Control Center"; Filename: "powershell.exe"; Parameters: "-NoProfile -STA -WindowStyle Hidden -ExecutionPolicy Bypass -File ""{app}\MacDock-Control.ps1"""; WorkingDir: "{app}"; IconFilename: "{app}\macdock.ico"
-Name: "{autodesktop}\MacDock"; Filename: "{app}\macdock.exe"; WorkingDir: "{app}"; IconFilename: "{app}\macdock.ico"; Tasks: desktopicon
+Name: "{autoprograms}\MacDock"; Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -STA -WindowStyle Hidden -ExecutionPolicy Bypass -File ""{app}\MacDock-Control.ps1"""; WorkingDir: "{app}"; IconFilename: "{app}\macdock.ico"
+Name: "{autodesktop}\MacDock"; Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -STA -WindowStyle Hidden -ExecutionPolicy Bypass -File ""{app}\MacDock-Control.ps1"""; WorkingDir: "{app}"; IconFilename: "{app}\macdock.ico"; Tasks: desktopicon
 [Registry]
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "MacDock"; ValueData: """{app}\macdock.exe"""; Tasks: autostart; Flags: uninsdeletevalue
 
@@ -49,6 +48,7 @@ Filename: "{app}\macdock.exe"; Description: "Launch MacDock now"; Flags: postins
 
 [UninstallRun]
 Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\MacDock-Control.ps1"" -Action Stop"; Flags: runhidden waituntilterminated; RunOnceId: "StopMacDock"; StatusMsg: "Closing MacDock..."
+
 
 
 
