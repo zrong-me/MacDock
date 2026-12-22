@@ -4,6 +4,7 @@
 #endif
 
 [Setup]
+SetupIconFile=..\assets\macdock.ico
 AppId={{9E3E76A1-4C52-4E3F-AC90-72D9C2F6A0B1}
 AppName={#MyAppName}
 AppVersion={#AppVersion}
@@ -30,17 +31,16 @@ Name: "autostart"; Description: "Start MacDock automatically when I sign in"; Fl
 Name: "desktopicon"; Description: "Create a Desktop shortcut"; Flags: unchecked
 
 [Files]
+Source: "..\assets\macdock.ico"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\target\release\macdock.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\tools\MacDock-Control.ps1"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\MacDock Control Center"; Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -STA -WindowStyle Hidden -ExecutionPolicy Bypass -File ""{app}\MacDock-Control.ps1"""; WorkingDir: "{app}"
-Name: "{group}\Run MacDock"; Filename: "{app}\macdock.exe"; WorkingDir: "{app}"
-Name: "{group}\Uninstall MacDock"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\MacDock Control Center"; Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -STA -WindowStyle Hidden -ExecutionPolicy Bypass -File ""{app}\MacDock-Control.ps1"""; WorkingDir: "{app}"; Tasks: desktopicon
-
+Name: "{autoprograms}\MacDock"; Filename: "{app}\macdock.exe"; WorkingDir: "{app}"; IconFilename: "{app}\macdock.ico"
+Name: "{autoprograms}\MacDock Control Center"; Filename: "powershell.exe"; Parameters: "-NoProfile -STA -WindowStyle Hidden -ExecutionPolicy Bypass -File ""{app}\MacDock-Control.ps1"""; WorkingDir: "{app}"; IconFilename: "{app}\macdock.ico"
+Name: "{autodesktop}\MacDock"; Filename: "{app}\macdock.exe"; WorkingDir: "{app}"; IconFilename: "{app}\macdock.ico"; Tasks: desktopicon
 [Registry]
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "MacDock"; ValueData: """{app}\macdock.exe"""; Tasks: autostart; Flags: uninsdeletevalue
 
@@ -49,3 +49,5 @@ Filename: "{app}\macdock.exe"; Description: "Launch MacDock now"; Flags: postins
 
 [UninstallRun]
 Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\MacDock-Control.ps1"" -Action Stop"; Flags: runhidden waituntilterminated; RunOnceId: "StopMacDock"; StatusMsg: "Closing MacDock..."
+
+

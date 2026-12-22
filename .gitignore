@@ -5,3 +5,5 @@ testenv/
 NOTES.md
 
 /target/
+
+/dist/
