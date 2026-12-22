@@ -1,6 +1,6 @@
 ﻿#define MyAppName "MacDock"
 #ifndef AppVersion
-  #define AppVersion "0.8.5"
+  #define AppVersion "0.8.7"
 #endif
 
 [Setup]
@@ -49,5 +49,6 @@ Filename: "{app}\macdock.exe"; Description: "Launch MacDock now"; Flags: postins
 
 [UninstallRun]
 Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\MacDock-Control.ps1"" -Action Stop"; Flags: runhidden waituntilterminated; RunOnceId: "StopMacDock"; StatusMsg: "Closing MacDock..."
+
 
 
