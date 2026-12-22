@@ -34,6 +34,24 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
 
+      - name: Require signing for tag releases
+        if: github.event_name == 'push'
+        shell: pwsh
+        env:
+          SIGNPATH_ORGANIZATION_ID: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          SIGNPATH_RELEASE: ${{ vars.SIGNPATH_RELEASE }}
+          SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
+        run: |
+          if (-not $env:SIGNPATH_ORGANIZATION_ID) {
+            throw "Tagged releases require SIGNPATH_ORGANIZATION_ID."
+          }
+          if ($env:SIGNPATH_RELEASE -ne 'on') {
+            throw "Tagged releases require the SIGNPATH_RELEASE repository variable to be 'on'."
+          }
+          if (-not $env:SIGNPATH_API_TOKEN) {
+            throw "Tagged releases require the SIGNPATH_API_TOKEN repository secret."
+          }
+
       - name: Check tag matches Cargo.toml version
         if: github.event_name == 'push'
         shell: pwsh
